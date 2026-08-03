@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server'
-import { PrismaClient } from '@prisma/client'
-
-const prisma = new PrismaClient()
+import { prisma } from '@/lib/prisma'
 
 export async function POST(request: Request) {
   try {
@@ -53,6 +51,6 @@ export async function POST(request: Request) {
     return NextResponse.json(resultado, { status: 201 })
   } catch (error) {
     console.error('Error en venta:', error)
-    return NextResponse.json({ error: error.message || 'Error al procesar la venta' }, { status: 500 })
+    return NextResponse.json({ error: error instanceof Error ? error.message : 'Error al procesar la venta' }, { status: 500 })
   }
 }

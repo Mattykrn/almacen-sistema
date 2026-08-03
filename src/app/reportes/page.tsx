@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 export default function Reportes() {
-  const [datos, setDatos] = useState(null)
+  const [datos, setDatos] = useState<any>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function Reportes() {
 
   if (loading) return <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center">Cargando reportes...</div>
 
-  const formatearFecha = (fechaStr) => {
+  const formatearFecha = (fechaStr: string) => {
     const [year, month, day] = fechaStr.split('-')
     return `${day}/${month}`
   }
@@ -37,7 +37,7 @@ export default function Reportes() {
           <h2 className="text-xl font-semibold mb-6">💰 Ventas de los Últimos 7 Días</h2>
           
           <div className="flex items-end justify-between gap-2 h-64 px-4">
-            {datos.datosGrafico.map((dia, index) => {
+            {datos.datosGrafico.map((dia: any, index: number) => {
               const alturaPorcentaje = (dia.total / datos.maxTotal) * 100
               return (
                 <div key={index} className="flex flex-col items-center flex-1 group">
@@ -80,7 +80,7 @@ export default function Reportes() {
                   </tr>
                 </thead>
                 <tbody>
-                  {datos.ventas.map((v) => (
+                  {datos.ventas.map((v: any) => (
                     <tr key={v.id} className="border-b border-gray-700 hover:bg-gray-700/50 transition">
                       <td className="p-3 text-gray-400 text-sm">
                         {new Date(v.fecha).toLocaleDateString()} <br/>

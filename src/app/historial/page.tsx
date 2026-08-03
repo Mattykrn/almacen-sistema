@@ -42,7 +42,7 @@ export default function Historial() {
                     </h3>
                     <p className="text-gray-400 text-sm">{new Date(cierre.fecha).toLocaleTimeString()}</p>
                   </div>
-                  <span className={\`px-3 py-1 rounded text-sm font-semibold \${cierre.cerrado ? 'bg-green-900 text-green-200' : 'bg-yellow-900 text-yellow-200'}\`}>
+                  <span className={`px-3 py-1 rounded text-sm font-semibold ${cierre.cerrado ? 'bg-green-900 text-green-200' : 'bg-yellow-900 text-yellow-200'}`}>
                     {cierre.cerrado ? '✅ Cerrado' : '⏳ Abierto'}
                   </span>
                 </div>

@@ -1,10 +1,10 @@
 "use client"
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, type FormEvent } from 'react'
 import Link from 'next/link'
 
 export default function Home() {
-  const [productos, setProductos] = useState([])
-  const [top5, setTop5] = useState([])
+  const [productos, setProductos] = useState<any[]>([])
+  const [top5, setTop5] = useState<any[]>([])
   const [resumen, setResumen] = useState({ totalIngresos: 0, totalCostos: 0, totalGanancia: 0, margenGanancia: 0 })
   const [busqueda, setBusqueda] = useState('')
   const [form, setForm] = useState({ nombre: '', categoria: '', precio: '', stock: '' })
@@ -27,7 +27,7 @@ export default function Home() {
     setResumen(data.resumen || { totalIngresos: 0, totalCostos: 0, totalGanancia: 0, margenGanancia: 0 })
   }
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (editandoId) {
       await fetch('/api/productos', {
@@ -47,7 +47,7 @@ export default function Home() {
     fetchProductos()
   }
 
-  const handleEdit = (producto) => {
+  const handleEdit = (producto: any) => {
     setEditandoId(producto.id)
     setForm({
       nombre: producto.nombre,
@@ -62,7 +62,7 @@ export default function Home() {
     setForm({ nombre: '', categoria: '', precio: '', stock: '' })
   }
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (id: any) => {
     if (confirm('¿Eliminar este producto?')) {
       await fetch(`/api/productos?id=${id}`, { method: 'DELETE' })
       fetchProductos()

@@ -3,14 +3,14 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 export default function Ventas() {
-  const [productos, setProductos] = useState([])
-  const [ventasRecientes, setVentasRecientes] = useState([])
+  const [productos, setProductos] = useState<any[]>([])
+  const [ventasRecientes, setVentasRecientes] = useState<any[]>([])
   const [productoId, setProductoId] = useState('')
   const [cantidad, setCantidad] = useState('1')
-  const [carrito, setCarrito] = useState([])
+  const [carrito, setCarrito] = useState<any[]>([])
   const [loading, setLoading] = useState(false)
   const [mensaje, setMensaje] = useState('')
-  const [ticketData, setTicketData] = useState(null)
+  const [ticketData, setTicketData] = useState<any>(null)
   
   const [metodoPago, setMetodoPago] = useState('EFECTIVO')
   const [montoEfectivo, setMontoEfectivo] = useState(0)
@@ -52,7 +52,7 @@ export default function Ventas() {
     setCantidad('1')
   }
 
-  const eliminarDelCarrito = (id) => {
+  const eliminarDelCarrito = (id: any) => {
     setCarrito(carrito.filter(item => item.productoId !== id))
   }
 
@@ -295,7 +295,7 @@ export default function Ventas() {
 
               {/* Lista de productos */}
               <div className="space-y-2 mb-4">
-                {ticketData.items.map((item, index) => (
+                {ticketData.items.map((item: any, index: number) => (
                   <div key={index} className="flex justify-between text-xs">
                     <div className="flex-1">
                       <p className="font-semibold">{item.nombre}</p>

@@ -1,9 +1,9 @@
 "use client"
-import { useState, useEffect } from 'react'
+import { useState, useEffect, type FormEvent } from 'react'
 import Link from 'next/link'
 
 export default function Compras() {
-  const [productos, setProductos] = useState([])
+  const [productos, setProductos] = useState<any[]>([])
   const [productoId, setProductoId] = useState('')
   const [cantidad, setCantidad] = useState('1')
   const [costoUnitario, setCostoUnitario] = useState('')
@@ -18,7 +18,7 @@ export default function Compras() {
 
   const productoSeleccionado = productos.find(p => p.id === productoId)
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!productoId || parseInt(cantidad) < 1 || parseFloat(costoUnitario) < 0) {
       setMensaje('❌ Por favor completá todos los campos correctamente')

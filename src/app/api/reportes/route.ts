@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server'
-import { PrismaClient } from '@prisma/client'
-
-const prisma = new PrismaClient()
+import { prisma } from '@/lib/prisma'
 
 export async function GET() {
   try {
@@ -13,7 +11,7 @@ export async function GET() {
 
     // Agrupar ventas por día (últimos 7 días)
     const hoy = new Date()
-    const ultimos7Dias = {}
+    const ultimos7Dias: Record<string, { total: number; ganancia: number; fecha: string }> = {}
     
     for (let i = 6; i >= 0; i--) {
       const d = new Date(hoy)
@@ -49,7 +47,7 @@ export async function GET() {
     const maxTotal = Math.max(...datosGrafico.map(d => d.total), 1)
 
     // Ranking de productos más vendidos
-    const rankingProductos = {}
+    const rankingProductos: Record<string, { nombre: string; cantidad: number; total: number; ganancia: number }> = {}
     ventas.forEach(v => {
       const nombre = v.producto.nombre
       if (!rankingProductos[nombre]) {
