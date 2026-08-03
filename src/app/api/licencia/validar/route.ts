@@ -10,8 +10,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Faltan datos' }, { status: 400 })
     }
 
+    // Normalizar la clave: sin espacios y en mayúsculas (robustez ante entrada del usuario)
+    const claveNormalizada = String(clave).trim().toUpperCase()
+
     // 1. Buscar la licencia en la base de datos
-    const licencia = await prisma.licencia.findUnique({ where: { clave } })
+    const licencia = await prisma.licencia.findUnique({ where: { clave: claveNormalizada } })
 
     if (!licencia) {
       return NextResponse.json({ error: 'Licencia no válida o no existe' }, { status: 404 })
@@ -42,7 +45,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ 
       success: true, 
       message: 'Licencia válida y dispositivo autorizado.',
-      expiraEn: licencia.expiraEn
+      expiraEn: licencia.expiraEn,
+      clienteId: licencia.clienteId ?? null
     })
 
   } catch (error) {

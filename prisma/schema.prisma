@@ -8,15 +8,18 @@ datasource db {
 }
 
 model Producto {
-  id        String   @id @default(uuid())
-  nombre    String
-  categoria String
-  precio    Float
-  stock     Int
-  costo     Float    @default(0) // Nuevo campo para el costo de compra
-  createdAt DateTime @default(now())
-  ventas    Venta[]
-  compras   Compra[]
+  id         String   @id @default(uuid())
+  nombre     String
+  categoria  String
+  precio     Float
+  stock      Int
+  costo      Float    @default(0) // Nuevo campo para el costo de compra
+  clienteId  String?
+  createdAt  DateTime @default(now())
+  ventas     Venta[]
+  compras    Compra[]
+
+  @@index([clienteId])
 }
 
 model Venta {
@@ -29,6 +32,9 @@ model Venta {
   montoEfectivo     Float    @default(0)
   montoTransferencia Float   @default(0)
   fecha             DateTime @default(now())
+  clienteId         String?
+
+  @@index([clienteId])
 }
 
 model Compra {
@@ -39,6 +45,9 @@ model Compra {
   costoUnitario Float
   costoTotal   Float
   fecha        DateTime @default(now())
+  clienteId    String?
+
+  @@index([clienteId])
 }
 
 model CierreCaja {
@@ -49,6 +58,9 @@ model CierreCaja {
   totalTransferencia Float
   cantidadVentas     Int
   cerrado            Boolean  @default(false)
+  clienteId          String?
+
+  @@index([clienteId])
 }
 
 model Licencia {
@@ -57,5 +69,8 @@ model Licencia {
   hardwareId   String?
   expiraEn     DateTime
   activa       Boolean  @default(true)
+  clienteId    String?
   createdAt    DateTime @default(now())
+
+  @@index([clienteId])
 }
