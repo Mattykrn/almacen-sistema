@@ -1,6 +1,7 @@
 "use client"
 import { useState, useEffect, useMemo, type FormEvent } from 'react'
 import Link from 'next/link'
+import { apiFetch } from '@/lib/api'
 
 export default function Home() {
   const [productos, setProductos] = useState<any[]>([])
@@ -16,12 +17,12 @@ export default function Home() {
   }, [])
 
   const fetchProductos = async () => {
-    const res = await fetch('/api/productos', { cache: 'no-store' })
+    const res = await apiFetch('/api/productos', { cache: 'no-store' })
     setProductos(await res.json())
   }
 
   const fetchTop5 = async () => {
-    const res = await fetch('/api/reportes', { cache: 'no-store' })
+    const res = await apiFetch('/api/reportes', { cache: 'no-store' })
     const data = await res.json()
     setTop5(data.top5 || [])
     setResumen(data.resumen || { totalIngresos: 0, totalCostos: 0, totalGanancia: 0, margenGanancia: 0 })
@@ -30,14 +31,14 @@ export default function Home() {
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (editandoId) {
-      await fetch('/api/productos', {
+      await apiFetch('/api/productos', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: editandoId, ...form })
       })
       setEditandoId(null)
     } else {
-      await fetch('/api/productos', {
+      await apiFetch('/api/productos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form)
@@ -64,7 +65,7 @@ export default function Home() {
 
   const handleDelete = async (id: any) => {
     if (confirm('¿Eliminar este producto?')) {
-      await fetch(`/api/productos?id=${id}`, { method: 'DELETE' })
+      await apiFetch(`/api/productos?id=${id}`, { method: 'DELETE' })
       fetchProductos()
       fetchTop5()
     }

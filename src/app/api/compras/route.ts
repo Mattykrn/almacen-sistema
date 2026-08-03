@@ -1,16 +1,20 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { clienteFilter, getClienteId } from '@/lib/tenant'
 
 export async function POST(request: Request) {
   try {
     const body = await request.json()
     const { productoId, cantidad, costoUnitario } = body
+    const clienteId = getClienteId(request)
 
     if (!productoId || cantidad < 1 || costoUnitario < 0) {
       return NextResponse.json({ error: 'Datos inválidos' }, { status: 400 })
     }
 
-    const producto = await prisma.producto.findUnique({ where: { id: productoId } })
+    const producto = await prisma.producto.findFirst({
+      where: { id: productoId, ...clienteFilter(clienteId) }
+    })
     if (!producto) {
       return NextResponse.json({ error: 'Producto no encontrado' }, { status: 404 })
     }
@@ -32,7 +36,8 @@ export async function POST(request: Request) {
           productoId,
           cantidad,
           costoUnitario,
-          costoTotal: costoUnitario * cantidad
+          costoTotal: costoUnitario * cantidad,
+          clienteId
         },
         include: { producto: true }
       })

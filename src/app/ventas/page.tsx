@@ -1,6 +1,7 @@
 "use client"
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { apiFetch } from '@/lib/api'
 
 export default function Ventas() {
   const [productos, setProductos] = useState<any[]>([])
@@ -17,10 +18,10 @@ export default function Ventas() {
   const [montoTransferencia, setMontoTransferencia] = useState(0)
 
   const cargarDatos = async () => {
-    const resProd = await fetch('/api/productos', { cache: 'no-store' })
+    const resProd = await apiFetch('/api/productos', { cache: 'no-store' })
     setProductos(await resProd.json())
     
-    const resVentas = await fetch('/api/cierre', { cache: 'no-store' })
+    const resVentas = await apiFetch('/api/cierre', { cache: 'no-store' })
     const dataCierre = await resVentas.json()
     setVentasRecientes(dataCierre.ventas.slice(0, 5))
   }
@@ -71,7 +72,7 @@ export default function Ventas() {
     setLoading(true)
     setMensaje('')
 
-    const res = await fetch('/api/ventas', {
+    const res = await apiFetch('/api/ventas', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ 

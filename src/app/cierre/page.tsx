@@ -1,6 +1,7 @@
 "use client"
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { apiFetch } from '@/lib/api'
 
 export default function CierreCaja() {
   const [datos, setDatos] = useState<any>(null)
@@ -9,7 +10,7 @@ export default function CierreCaja() {
   const [mensaje, setMensaje] = useState('')
 
   const cargarDatos = async () => {
-    const res = await fetch('/api/cierre')
+    const res = await apiFetch('/api/cierre')
     const data = await res.json()
     setDatos(data)
     setLoading(false)
@@ -20,7 +21,7 @@ export default function CierreCaja() {
   const cerrarCaja = async () => {
     if (!confirm('¿Seguro que querés cerrar la caja del día?')) return
     setCerrando(true)
-    const res = await fetch('/api/cierre', { method: 'POST' })
+    const res = await apiFetch('/api/cierre', { method: 'POST' })
     if (res.ok) {
       setMensaje('✅ Caja cerrada exitosamente')
       cargarDatos()

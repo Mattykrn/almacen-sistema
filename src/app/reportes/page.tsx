@@ -1,6 +1,7 @@
 "use client"
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { apiFetch } from '@/lib/api'
 
 export default function Reportes() {
   const [datos, setDatos] = useState<any>(null)
@@ -8,7 +9,7 @@ export default function Reportes() {
 
   useEffect(() => {
     const cargarReportes = async () => {
-      const res = await fetch('/api/reportes', { cache: 'no-store' })
+      const res = await apiFetch('/api/reportes', { cache: 'no-store' })
       const data = await res.json()
       setDatos(data)
       setLoading(false)

@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { clienteFilter, getClienteId } from '@/lib/tenant'
 
 export async function POST(request: Request) {
   try {
     const body = await request.json()
     const { items, metodoPago, montoEfectivo, montoTransferencia } = body
+    const clienteId = getClienteId(request)
 
     if (!items || items.length === 0) {
       return NextResponse.json({ error: 'No hay productos en la venta' }, { status: 400 })
@@ -15,7 +17,9 @@ export async function POST(request: Request) {
       const ventasCreadas = []
 
       for (const item of items) {
-        const producto = await tx.producto.findUnique({ where: { id: item.productoId } })
+        const producto = await tx.producto.findFirst({
+          where: { id: item.productoId, ...clienteFilter(clienteId) }
+        })
         if (!producto) throw new Error(`Producto no encontrado: ${item.productoId}`)
         if (producto.stock < item.cantidad) throw new Error(`Stock insuficiente para ${producto.nombre}`)
 
@@ -34,7 +38,8 @@ export async function POST(request: Request) {
             total: subtotal,
             metodoPago: metodoPago || 'EFECTIVO',
             montoEfectivo: metodoPago === 'EFECTIVO' ? subtotal : (montoEfectivo || 0),
-            montoTransferencia: metodoPago === 'TRANSFERENCIA' ? subtotal : (montoTransferencia || 0)
+            montoTransferencia: metodoPago === 'TRANSFERENCIA' ? subtotal : (montoTransferencia || 0),
+            clienteId
           }
         })
 

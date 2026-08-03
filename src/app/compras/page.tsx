@@ -1,6 +1,7 @@
 "use client"
 import { useState, useEffect, type FormEvent } from 'react'
 import Link from 'next/link'
+import { apiFetch } from '@/lib/api'
 
 export default function Compras() {
   const [productos, setProductos] = useState<any[]>([])
@@ -11,7 +12,7 @@ export default function Compras() {
   const [mensaje, setMensaje] = useState('')
 
   useEffect(() => {
-    fetch('/api/productos', { cache: 'no-store' })
+    apiFetch('/api/productos', { cache: 'no-store' })
       .then(r => r.json())
       .then(setProductos)
   }, [])
@@ -28,7 +29,7 @@ export default function Compras() {
     setLoading(true)
     setMensaje('')
 
-    const res = await fetch('/api/compras', {
+    const res = await apiFetch('/api/compras', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -46,7 +47,7 @@ export default function Compras() {
       setCantidad('1')
       setCostoUnitario('')
       // Recargar productos para ver el stock actualizado
-      const resProd = await fetch('/api/productos', { cache: 'no-store' })
+      const resProd = await apiFetch('/api/productos', { cache: 'no-store' })
       setProductos(await resProd.json())
     } else {
       setMensaje(`❌ Error: ${data.error}`)

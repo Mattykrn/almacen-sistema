@@ -1,13 +1,18 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { clienteFilter, getClienteId } from '@/lib/tenant'
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
     const historial = searchParams.get('historial')
+    const clienteId = getClienteId(request)
 
     if (historial === 'true') {
-      const cierres = await prisma.cierreCaja.findMany({ orderBy: { fecha: 'desc' } })
+      const cierres = await prisma.cierreCaja.findMany({
+        where: clienteFilter(clienteId),
+        orderBy: { fecha: 'desc' }
+      })
       return NextResponse.json(cierres)
     }
 
@@ -15,7 +20,7 @@ export async function GET(request: Request) {
     hoy.setHours(0, 0, 0, 0)
 
     const ventasHoy = await prisma.venta.findMany({
-      where: { fecha: { gte: hoy } },
+      where: { fecha: { gte: hoy }, ...clienteFilter(clienteId) },
       include: { producto: true }
     })
 
@@ -35,12 +40,15 @@ export async function GET(request: Request) {
   }
 }
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
+    const clienteId = getClienteId(request)
     const hoy = new Date()
     hoy.setHours(0, 0, 0, 0)
 
-    const ventasHoy = await prisma.venta.findMany({ where: { fecha: { gte: hoy } } })
+    const ventasHoy = await prisma.venta.findMany({
+      where: { fecha: { gte: hoy }, ...clienteFilter(clienteId) }
+    })
 
     const totalVentas = ventasHoy.reduce((acc, v) => acc + v.total, 0)
     const totalEfectivo = ventasHoy.reduce((acc, v) => acc + v.montoEfectivo, 0)
@@ -52,7 +60,8 @@ export async function POST() {
         totalEfectivo,
         totalTransferencia,
         cantidadVentas: ventasHoy.length,
-        cerrado: true
+        cerrado: true,
+        clienteId
       }
     })
 

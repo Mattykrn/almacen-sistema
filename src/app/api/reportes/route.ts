@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { clienteFilter, getClienteId } from '@/lib/tenant'
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const ventas = await prisma.venta.findMany({
+      where: clienteFilter(getClienteId(request)),
       orderBy: { fecha: 'desc' },
       include: { producto: true },
       take: 100

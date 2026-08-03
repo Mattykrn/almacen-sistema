@@ -1,6 +1,7 @@
 "use client"
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { apiFetch } from '@/lib/api'
 
 export default function Historial() {
   const [cierres, setCierres] = useState<any[]>([])
@@ -8,7 +9,7 @@ export default function Historial() {
 
   useEffect(() => {
     const cargarHistorial = async () => {
-      const res = await fetch('/api/cierre?historial=true')
+      const res = await apiFetch('/api/cierre?historial=true')
       const data = await res.json()
       setCierres(data)
       setLoading(false)

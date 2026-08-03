@@ -40,6 +40,7 @@ export default function LicenseGuard({ children }: { children: React.ReactNode }
 
       if (res.ok && data.success) {
         localStorage.setItem('license_key', key.trim())
+        if (data.clienteId) localStorage.setItem('cliente_id', data.clienteId)
         setIsAuthorized(true)
       } else {
         setError(data.error || 'Licencia no válida o bloqueada.')
