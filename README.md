@@ -34,3 +34,17 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Licencias de prueba
+
+| Clave | Uso | Estado |
+|---|---|---|
+| `MATE-2024-PRO` | Cliente de prueba principal | Vinculada a un navegador; liberarla con `node reset-licencia-completo.js` |
+| `MQSQ-2024-PRO` | Segundo dispositivo (amiga) | Sin vincular (el primer navegador que la use la vincula) |
+
+Scripts de utilidad:
+
+- `crear-licencia-nueva.js` — genera y crea una licencia nueva aleatoria.
+- `verificar-licencia.js` — muestra el estado de `MATE-2024-PRO` (la crea si no existe).
+- `reset-licencia-completo.js` — libera `MATE-2024-PRO` (hardwareId/clienteId a null, activa).
+- `asignar-cliente.js` — vincula una licencia a un `clienteId`.

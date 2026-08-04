@@ -1,14 +1,19 @@
 "use client"
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 
 export default function LicenseGuard({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname()
   const [isAuthorized, setIsAuthorized] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [key, setKey] = useState('')
   const [error, setError] = useState('')
   const [loadingSubmit, setLoadingSubmit] = useState(false)
 
+  const isAdminRoute = pathname?.startsWith('/admin') ?? false
+
   useEffect(() => {
+    if (isAdminRoute) return
     // Verificar si ya está activado en este navegador
     const savedKey = localStorage.getItem('license_key')
     const savedHwId = localStorage.getItem('hardware_id')
@@ -17,7 +22,7 @@ export default function LicenseGuard({ children }: { children: React.ReactNode }
       setIsAuthorized(true)
     }
     setIsLoading(false)
-  }, [])
+  }, [isAdminRoute])
 
   const handleActivate = async () => {
     setError('')
@@ -50,6 +55,10 @@ export default function LicenseGuard({ children }: { children: React.ReactNode }
     } finally {
       setLoadingSubmit(false)
     }
+  }
+
+  if (isAdminRoute) {
+    return <>{children}</>
   }
 
   if (isLoading) {
